@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>বাংলা গল্প জেনারেটর | AI দিয়ে মজার গল্প তৈরি করুন</title>
+    <meta name="description"
+        content="শুধুমাত্র একটি শব্দ দিয়ে AI এর সাহায্যে বাংলা মজার গল্প তৈরি করুন। বিনামূল্যে ব্যবহার করুন এবং শিক্ষণীয় গল্প পান।">
+    <meta name="keywords" content="বাংলা গল্প, AI গল্প, জেনারেটর, শিশু গল্প, শিক্ষণীয় গল্প">
+    <meta name="author" content="Subhajit">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="বাংলা গল্প জেনারেটর | AI দিয়ে মজার গল্প তৈরি করুন">
+    <meta property="og:description" content="শুধুমাত্র একটি শব্দ দিয়ে AI এর সাহায্যে বাংলা মজার গল্প তৈরি করুন">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:image" content="https://yourdomain.com/og-image.png">
+    <meta property="og:site_name" content="বাংলা গল্প জেনারেটর">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="বাংলা গল্প জেনারেটর">
+    <meta name="twitter:description" content="AI দিয়ে বাংলা মজার গল্প তৈরি করুন">
+    <meta name="twitter:image" content="https://yourdomain.com/twitter-image.png">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="বাংলা গল্প">
+    <meta name="msapplication-TileColor" content="#667eea">
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Font Loading with Performance Optimization -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary-color: #764ba2;
+            --text-primary: #1a237e;
+            --text-secondary: #212121;
+            --background-light: #f8f9ff;
+            --border-light: #e8eaff;
+            --error-color: #d32f2f;
+            --success-color: #2e7d32;
+            --warning-color: #f57c00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            will-change: transform;
+        }
+
+        .settings-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            touch-action: manipulation;
+        }
+
+        .settings-toggle:hover,
+        .settings-toggle:focus {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+            outline: none;
+        }
+
+        .settings-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .settings-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .settings-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .settings-overlay.active .settings-panel {
+            transform: scale(1);
+        }
+
+        .settings-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #666;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .settings-close:hover {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .settings-title {
+            color: var(--text-primary);
+            font-size: 1.4em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .main-content {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            font-size: 1.6em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .word-count-section {
+            margin-bottom: 30px;
+        }
+
+        .word-count-label {
+            color: var(--text-primary);
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .word-count-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .word-count-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 0.95em;
+            touch-action: manipulation;
+        }
+
+        .word-count-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .word-count-btn:hover:not(.active) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .main-input {
+            font-size: 1.2em;
+            padding: 15px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            width: 100%;
+            margin-bottom: 20px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .main-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .main-input::placeholder {
+            color: #999;
+            opacity: 1;
+        }
+
+        .main-button {
+            font-size: 1.1em;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 160px;
+            touch-action: manipulation;
+        }
+
+        .main-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .main-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #result {
+            background: var(--background-light);
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 120px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.05em;
+            text-align: justify;
+            white-space: pre-wrap;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-top: 25px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .api-status {
+            font-size: 0.85em;
+            margin-top: 15px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .api-default {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .api-user {
+            background: #e8f5e8;
+            color: var(--success-color);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 1em;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            font-size: 1em;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .help-text {
+            color: #666;
+            font-size: 0.85em;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* Simple Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ccc;
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Error and Success States */
+        .error-state {
+            color: var(--error-color) !important;
+            border-color: var(--error-color) !important;
+        }
+
+        .success-state {
+            border-color: var(--success-color) !important;
+        }
+
+        /* Offline Indicator */
+        .offline-indicator {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--warning-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            z-index: 10000;
+            display: none;
+        }
+
+        /* Loading State for Better UX */
+        .container.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 5px;
+                border-radius: 15px;
+            }
+
+            .settings-toggle {
+                top: 15px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1em;
+            }
+
+            h1 {
+                font-size: 1.4em;
+                margin-bottom: 25px;
+                padding-right: 60px;
+            }
+
+            .word-count-options {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .word-count-btn {
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+
+            .main-input {
+                font-size: 1.1em;
+                padding: 12px 20px;
+            }
+
+            .main-button {
+                font-size: 1em;
+                padding: 12px 25px;
+                width: 100%;
+            }
+
+            #result {
+                padding: 20px;
+                font-size: 1em;
+                text-align: left;
+            }
+
+            .settings-panel {
+                padding: 20px;
+                margin: 10px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                padding: 15px;
+                border-radius: 12px;
+            }
+
+            h1 {
+                font-size: 1.2em;
+                margin-bottom: 20px;
+            }
+
+            .main-input {
+                font-size: 1em;
+                padding: 10px 18px;
+            }
+
+            .main-button {
+                font-size: 0.95em;
+                padding: 10px 20px;
+            }
+
+            #result {
+                padding: 15px;
+                min-height: 100px;
+                font-size: 0.95em;
+            }
+
+            .word-count-btn {
+                padding: 10px 12px;
+                font-size: 0.85em;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .container {
+                padding: 12px;
+            }
+
+            h1 {
+                font-size: 1.1em;
+            }
+
+            .main-input {
+                padding: 8px 15px;
+            }
+
+            .main-button {
+                padding: 8px 18px;
+                font-size: 0.9em;
+            }
+
+            #result {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 700px;
+                padding: 40px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .main-input {
+                font-size: 1.3em;
+                padding: 18px 30px;
+            }
+
+            .main-button {
+                font-size: 1.2em;
+                padding: 18px 40px;
+            }
+
+            #result {
+                font-size: 1.1em;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Offline Indicator -->
+    <div class="offline-indicator" id="offlineIndicator">
+        📶 ইন্টারনেট সংযোগ নেই
+    </div>
+    <div class="container" id="mainContainer">
+        <!-- Settings Toggle Button -->
+        <button class="settings-toggle" onclick="toggleSettings()" title="সেটিংস" aria-label="সেটিংস খুলুন">
+            ⚙️
+        </button>
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1>🌟 একটা শব্দ দাও, মজার গল্প পাবে! 🌟</h1>
+            <!-- Word Count Selection -->
+            <div class="word-count-section">
+                <label class="word-count-label">📏 গল্পের দৈর্ঘ্য নির্বাচন করুন:</label>
+                <div class="word-count-options" role="radiogroup" aria-label="গল্পের দৈর্ঘ্য">
+                    <button class="word-count-btn active" data-count="200" role="radio" aria-checked="true">২০০
+                        শব্দ</button>
+                    <button class="word-count-btn" data-count="500" role="radio" aria-checked="false">৫০০ শব্দ</button>
+                    <button class="word-count-btn" data-count="1000" role="radio" aria-checked="false">১০০০
+                        শব্দ</button>
+                </div>
+            </div>
+            <!-- Main Input Section -->
+            <div class="input-section">
+                <input class="main-input" id="word" placeholder="যে কোন শব্দ লিখো..." required maxlength="50"
+                    autocomplete="off" aria-label="গল্পের জন্য একটি শব্দ লিখুন">
+                <button class="main-button" id="storyBtn" onclick="getStory()" aria-label="গল্প তৈরি করুন">📚 গল্প
+                    বানাও</button>
+            </div>
+            <!-- Result Section -->
+            <div id="result" role="region" aria-label="তৈরি হওয়া গল্প" aria-live="polite">
+                এখানে তোমার গল্প দেখাবে...
+            </div>
+            <div id="apiStatus" class="api-status hidden" aria-live="polite"></div>
+        </div>
+    </div>
+    <!-- Settings Overlay -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="closeSettingsOnOverlay(event)" role="dialog"
+        aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="settings-panel">
+            <button class="settings-close" onclick="toggleSettings()" aria-label="সেটিংস বন্ধ করুন">×</button>
+            <div class="settings-title" id="settingsTitle">🔧 API সেটিংস</div>
+            <div class="input-group">
+                <label for="apiKey">🔐 আপনার Gemini API Key:</label>
+                <input type="password" id="apiKey" placeholder="AIzaSy..." maxlength="100" autocomplete="off"
+                    aria-describedby="apiKeyHelp">
+                <div class="help-text" id="apiKeyHelp">
+                    ℹ️ নিজের API কী দিলে আনলিমিটেড ব্যবহার করতে পারবেন। API কী না দিলে আমাদের ডিফল্ট API ব্যবহার হবে।
+                </div>
+            </div>
+            <div class="input-group">
+                <label>📊 API কী কিভাবে পাবেন:</label>
+                <div class="help-text">
+                    1. <strong>Google AI Studio</strong> এ যান<br>
+                    2. <strong>Create API Key</strong> এ ক্লিক করুন<br>
+                    3. আপনার <strong>Google Cloud Project</strong> সিলেক্ট করুন<br>
+                    4. <strong>API Key কপি</strong> করে এখানে পেস্ট করুন
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Global State
+        let selectedWordCount = '200';
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedApiKey = localStorage.getItem('geminiApiKey');
+            if (savedApiKey) {
+                document.getElementById('apiKey').value = savedApiKey;
+            }
+            loadSavedSettings();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Word count selection
+            document.querySelectorAll('.word-count-btn').forEach(btn => {
+                btn.addEventListener('click', selectWordCount);
+            });
+
+            // API key auto-save
+            document.getElementById('apiKey').addEventListener('input', function () {
+                const apiKey = this.value.trim();
+                if (apiKey) {
+                    localStorage.setItem('geminiApiKey', apiKey);
+                } else {
+                    localStorage.removeItem('geminiApiKey');
+                }
+            });
+
+            // Enter key support
+            document.getElementById('word').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter' && this.value.trim()) {
+                    getStory();
+                }
+            });
+
+            // Escape key to close settings
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    const overlay = document.getElementById('settingsOverlay');
+                    if (overlay.classList.contains('active')) {
+                        toggleSettings();
+                    }
+                }
+            });
+        }
+
+        function selectWordCount() {
+            document.querySelectorAll('.word-count-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-checked', 'false');
+            });
+            this.classList.add('active');
+            this.setAttribute('aria-checked', 'true');
+            selectedWordCount = this.getAttribute('data-count');
+            localStorage.setItem('preferredWordCount', selectedWordCount);
+        }
+
+        function loadSavedSettings() {
+            const savedWordCount = localStorage.getItem('preferredWordCount');
+            if (savedWordCount) {
+                const btn = document.querySelector(`[data-count="${savedWordCount}"]`);
+                if (btn) {
+                    selectWordCount.call(btn);
+                }
+            }
+        }
+
+        function toggleSettings() {
+            const overlay = document.getElementById('settingsOverlay');
+            const isActive = overlay.classList.contains('active');
+
+            if (isActive) {
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                document.getElementById('word').focus();
+            } else {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                document.getElementById('apiKey').focus();
+            }
+        }
+
+        function closeSettingsOnOverlay(event) {
+            if (event.target === event.currentTarget) {
+                toggleSettings();
+            }
+        }
+
+        async function getStory() {
+            const word = document.getElementById('word').value.trim();
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const resultDiv = document.getElementById('result');
+            const storyBtn = document.getElementById('storyBtn');
+            const apiStatus = document.getElementById('apiStatus');
+
+            if (!word) {
+                resultDiv.innerHTML = "❌ দয়া করে একটা শব্দ লিখুন!";
+                resultDiv.style.color = 'var(--error-color)';
+                setTimeout(() => {
+                    resultDiv.style.color = 'var(--text-secondary)';
+                }, 3000);
+                return;
+            }
+
+            // Show simple loading
+            resultDiv.innerHTML = '<div class="loading"></div>গল্প তৈরি হচ্ছে...';
+            storyBtn.disabled = true;
+            storyBtn.innerHTML = "⏳ অপেক্ষা করুন";
+            apiStatus.classList.add('hidden');
+
+            try {
+                let url = `https://story-book-app.onrender.com/story?word=${encodeURIComponent(word)}&wordCount=${selectedWordCount}`;
+                if (apiKey) {
+                    url += `&apiKey=${encodeURIComponent(apiKey)}`;
+                }
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                // Reset button
+                storyBtn.disabled = false;
+                storyBtn.innerHTML = "📚 গল্প বানাও";
+
+                if (response.ok && data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
+                    const storyText = data.candidates[0].content.parts[0].text.trim();
+                    resultDiv.innerHTML = `✨ ${storyText}`;
+                    resultDiv.style.color = 'var(--text-secondary)';
+
+                    // Show API status
+                    const statusText = data.usedApiKey === 'user' ?
+                        '🔑 আপনার API কী ব্যবহৃত হয়েছে' :
+                        '🔧 ডিফল্ট API কী ব্যবহৃত হয়েছে';
+
+                    apiStatus.innerHTML = statusText;
+                    apiStatus.className = `api-status ${data.usedApiKey === 'user' ? 'api-user' : 'api-default'}`;
+
+                } else if (data.error) {
+                    resultDiv.innerHTML = `❌ সমস্যা: ${data.details || data.error}`;
+                    if (data.usedApiKey === 'user') {
+                        resultDiv.innerHTML += '<br><small>💡 আপনার API কী চেক করুন অথবা সেটিংস থেকে খালি করুন</small>';
+                    }
+                } else {
+                    resultDiv.innerHTML = "❌ কিছু সমস্যা হয়েছে! আবার চেষ্টা করুন।";
+                }
+            } catch (err) {
+                storyBtn.disabled = false;
+                storyBtn.innerHTML = "📚 গল্প বানাও";
+                resultDiv.innerHTML = "❌ নেটওয়ার্ক সমস্যা! সার্ভার চালু আছে কিনা চেক করুন।";
+                console.error('Error:', err);
+            }
+        }
+    </script>
+
+    <!-- JSON+LD Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "বাংলা গল্প জেনারেটর",
+        "description": "AI দিয়ে বাংলা মজার গল্প তৈরি করুন",
+        "applicationCategory": "EducationApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "creator": {
+            "@type": "Person",
+            "name": "Subhajit"
+        }
+    }
+    </script>
+</body>
+
+</html>
